@@ -73,7 +73,7 @@ jobs:
           python-version: "3.12"
       - name: Diff measures and relationships against the base branch
         run: python tools/measure_diff.py "origin/${{ github.base_ref }}" HEAD > model-diff.md
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: model-diff
           path: model-diff.md
@@ -126,13 +126,13 @@ jobs:
           echo "model usage (tokens): $(jq -r '.usage.total_tokens // "n/a"' response.json)"
       - name: Post the review
         if: steps.gate.outputs.changed == 'true' && steps.gate.outputs.enabled == 'true' && hashFiles('review.md') != ''
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: ai-sql-review
           path: review.md
       - name: Explain why the review did not run
         if: steps.gate.outputs.changed == 'true' && steps.gate.outputs.enabled != 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: ai-sql-review
           message: |
